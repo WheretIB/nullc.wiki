@@ -139,11 +139,11 @@ Type inference also works in situations where overloaded function pointer is use
 ---
 ## 2. Expressions
 ### 2.1 <a name="importexpr"></a>import expression
-import expressions allows code to import functions, classes and variables from other files.
+**import** expressions allows code to **import** functions, classes and variables from other files.
 
-import expressions must be placed at the beginning of a file before any other expression or definition.  
-A file name without extension must be specified after import. 
-Also, folder name is accepted after import keyword, then a point '.' and another folder\file name expected.
+**import** expressions must be placed at the beginning of a file before any other expression or definition.  
+A file name without extension must be specified after **import**. 
+Also, folder name is accepted after **import** keyword, then a point '.' and another folder\file name expected.
 
 Expression examples:
 ```C++
@@ -153,14 +153,14 @@ import d.e; // builds d\e.nc file and imports functions, classes and variables f
 
 ---
 ### 2.2 <a name="typeofexpr"></a>typeof operator
-typeof(expression) allows to get type of an expression (expression will not be evaluated at run time).
+**typeof**(expression) allows to get type of an expression (expression will not be evaluated at run time).
 ```C++
 typeof(4) is equal to specifying int.
 typeof(4 * 0.2) is equal to specifying double.
 ```
 
 #### 2.2.1 <a name="extendedtypeofexpr"></a>Extended typeof expressions
-Additional type information can be requested after a typeof expression.
+Additional type information can be requested after a **typeof** expression.
 
 For function types following extended expressions are available:
 ```C++
@@ -190,30 +190,30 @@ Extended typeof expressions are also available for use immediately after the typ
 
 ---
 ### 2.3 <a name="sizeofexpr"></a>sizeof operator
-sizeof(type) returns size of type.  
-sizeof(expression) returns size of the expression type (it is equal to "sizeof(typeof(expression))")
+**sizeof**(type) returns size of type.  
+**sizeof**(expression) returns size of the expression type (it is equal to "**sizeof**(**typeof**(expression))")
 
 ---
 ### 2.4 <a name="newexpr"></a>new expression
-new expression allows to allocate memory from global heap.  
+**new** expression allows to allocate memory from global heap.  
 There are two versions of this expression - one is used to allocate classes and the second one is used to allocate arrays.
 
-Return type of "new type" is 'type ref'.  
-Return type of "new type[N]", where N is an expression that results in a number is 'type[]'.
+Return type of "**new** type" is 'type ref'.  
+Return type of "**new** type[N]", where N is an expression that results in a number is 'type[]'.
 
 #### 2.4.1 <a name="garbagecollection"></a>Garbage collection
 There is not implicit memory deallocation function, dynamic memory is managed by NULLC and is garbage collected.  
 Garbage collection is aware that some pointers may point to a memory not managed by NULLC (you can pass pointers to your objects safely to NULLC) and will skip those.
 
-Some form of explicit management is exposed through std.gc module.
+Some form of explicit management is exposed through [std.gc](#stdgc) module.
 
 #### 2.4.2 <a name="constructorcall"></a>Constructor call
-If a single object is created, it is possible to call a type constructor in a new expression, by opening parenthesis and writing function arguments.
+If a single object is created, it is possible to call a type constructor in a **new** expression, by opening parenthesis and writing function arguments.
 ```C++
 int ref x = new int(12);
 ```
 Default class constructor will be called if parentheses are not written.  
-To define a constructor for a type, add a member function with the name equal to the class name. Read more in a topic about class constructor.
+To define a constructor for a type, add a member function with the name equal to the class name. Read more in a topic about [class constructor](#classconstructor).
 
 It is possible to define custom construction for an object by writing code inside figure braces {}:
 ```C++
@@ -231,47 +231,47 @@ It is strongly not recommended to create new references to an object from its fi
 
 ---
 ### 2.5 <a name="breakexpr"></a>break expression
-break expression allows to end execution of a cycle.
+**break** expression allows to end execution of a cycle.
 
-break; exits current cycle.  
-break N; where N is number, known at compile time exits from N cycles beginning from where it is written.  
-break 1; is equal to break;
+**break**; exits current cycle.  
+**break** N; where N is number, known at compile time exits from N cycles beginning from where it is written.  
+**break** 1; is equal to **break**;
 
 ---
 ### 2.6 <a name="continueexpr"></a>continue expression
-continue expression allows to skip to the next iteration of a cycle.
+**continue** expression allows to skip to the next iteration of a cycle.
 
-continue; skips to the end of current cycle.  
-continue N; where N is number, known at compile time exits from (N-1) cycles beginning from where it is written and skips to the next iteration of cycle it ends up.  
-continue 1; is equal to continue;
+**continue**; skips to the end of current cycle.  
+**continue** N; where N is number, known at compile time exits from (N-1) cycles beginning from where it is written and skips to the next iteration of cycle it ends up.  
+**continue** 1; is equal to **continue**;
 
 ---
 ### 2.7 <a name="returnexpr"></a>return expression
-return expression allows to return a value or exit from a function, or to end execution of a program if placed in global scope.
+**return** expression allows to return a value or exit from a function, or to end execution of a program if placed in global scope.
 ```C++
 return; // exits function, returning void type (nothing).
 return expr; // exits function or ends program execution, returning result of "expr".
 ```
-return that is placed globally accepts only basic build-un types and cannot return void.
+**return** that is placed globally accepts only basic build-un types and cannot return **void**.
 
 When value is returned from function, it is converted to functions' return type if conversion is possible.  
-If function return type is auto, function return type is set to the type of "expr".
+If function return type is [auto](#typeinference), function return type is set to the type of "expr".
 
 ---
 ### 2.8 <a name="yieldexpr"></a>yield expression
-yield expression allows to return a value (optionally) and execution to the calling function. The difference from return expression is that the next time the function is called; it will continue execution from the point immediately after last yield.
+**yield** expression allows to return a value (optionally) and execution to the calling function. The difference from **return** expression is that the next time the function is called; it will continue execution from the point immediately after last yield.
 ```C++
 yield; // returning void type (nothing).
 yield expr; // returning result of "expr".
 ```
-Return value conversion and auto return type resolution is performed exactly as if return expression was used.  
-yield can only be used inside coroutines.
+Return value conversion and [auto](#typeinference) return type resolution is performed exactly as if **return** expression was used.  
+**yield** can only be used inside [coroutines](#coroutines).
 
 ---
 ### 2.9 <a name="typedefexpr"></a>typedef expression
-typedef expression allows to create one-word aliases to other types.
+**typedef** expression allows to create one-word aliases to other types.
 
-typedef doesn't create new type, it just allows its target type to have different names.
+**typedef** doesn't create new type, it just allows its target type to have different names.
 
 Examples:
 ```C++
@@ -288,14 +288,14 @@ if(expr)
 else
     falseBody
 ```
-if statement evaluates result of expression "expr", and if result isn't equal to 0, evaluates expressions put in "trueBody". Otherwise, it evaluates expressions put in "falseBody".  
+**if** statement evaluates result of expression "expr", and if result isn't equal to 0, evaluates expressions put in "trueBody". Otherwise, it evaluates expressions put in "falseBody".  
 "trueBody" and "falseBody" may consist of a single expression or a block of expressions.  
-else and "falseBody", may be omitted. In such case, if result of "expr" is zero, nothing is evaluated.
+**else** and "falseBody", may be omitted. In such case, if result of "expr" is zero, nothing is evaluated.
 
 If "expr" type is a user-defined type, a conversion to bool is performed by calling bool(expr) function.
 
 #### 3.1.1 <a name="staticifstatement"></a>Static if
-If an @ is placed before an if expression, then, condition will be evaluated at compilation time (which is not always possible) and the body will be compiled only if condition is true.  
+If an **@** is placed before an **if** expression, then, condition will be evaluated at compilation time (which is not always possible) and the body will be compiled only if condition is true.  
 This is most useful in generic functions where different code paths can be made for different type groups and not all code paths can be successfully compiled with wrong type groups.
 
 ---
@@ -305,7 +305,7 @@ This is most useful in generic functions where different code paths can be made 
 for(initexpr; condexpr; iterexpr)
     body
 ```
-for statement is a cycle that evaluates "initexpr", and executes "body" while "condexpr" evaluates to a non-zero value.  
+**for** statement is a cycle that evaluates "initexpr", and executes "body" while "condexpr" evaluates to a non-zero value.  
 "iterexpr" is evaluated at the end of every cycle.
 
 "body", "initexpr" and "iterexpr" may consist of a single expression or a block of expressions.  
@@ -319,7 +319,7 @@ A shorter form of for exists to iterate through all elements of an array, a cust
 for(type refName in expression, type refNameN in expressionN)
     body
 ```
-type name is optional and should be used when iterator return type is auto ref, to convert it to selected type.  
+**type** name is optional and should be used when iterator return type is [auto ref](#autoref), to convert it to selected type.  
 If more than one iterator is specified, loop will terminate when one of the iterators reaches its end.  
 For example, return value of the following code is 14 (1 * 4 + 2 * 5):
 ```C++
@@ -328,18 +328,18 @@ for(x in {1, 2, 3}, y in {4, 5})
     sum += x * y;
 return sum;
 ```
-It is possible to iterate through all the elements yielded by a coroutine.  
-But be careful, just like in a list comprehension, a return expression will stop the iteration, ignoring the result.
+It is possible to iterate through all the elements yielded by a [coroutine](#coroutine).  
+But be careful, just like in a [list comprehension](#listcomprehension), a [return](#returnexpr) expression will stop the iteration, ignoring the result.
 
 #### 3.2.3 <a name="customiterator"></a>Custom iterator
-If you wish to iterate over elements of your type or add a contextless custom iterator (for examples of those, see std.range module), you must add a specific function:
+If you wish to iterate over elements of your type or add a contextless custom iterator (for examples of those, see [std.range](#stdrange) module), you must add a specific function:
 ```C++
 type_iterator type:start()
 {
     /* code that returns iterator */
 }
 ```
-start() function will be explicitly called for expression to the right of in keyword.
+start() function will be explicitly called for expression to the right of **in** keyword.
 
 Iterator type must implement two functions:
 ```C++
@@ -412,7 +412,7 @@ return product;
 while(condexpr)
     body
 ```
-while statement is a cycle that executes "body" while "condexpr" evaluates to a non-zero value.
+**while** statement is a cycle that executes "body" while "condexpr" evaluates to a non-zero value.
 
 "body" may consist of a single expression or a block of expressions.  
 "condexpr" must be a single expression with result type of int\long\double.
@@ -426,7 +426,7 @@ do
     body
 while(condexpr);
 ```
-do statement is a cycle that executes "body" while "condexpr" evaluates to a non-zero value.  
+**do** statement is a cycle that executes "body" while "condexpr" evaluates to a non-zero value.  
 Difference from while statement is that do statement evaluates body at least once, since condition is placed after the body.
 
 "body" may consist of a single expression or a block of expressions.  
@@ -445,11 +445,11 @@ switch(expr)
         defaultBody;
 }
 ```
-switch statement evaluates result of "expr" and compares result with case label values. If result matches case value, a jump to a matched case label is made and all expressions after it are evaluated.  
-If no case label value is equal to result, a jump to default label is made.  
-break; expression can be used inside switch statement.  
-default label can be omitted.  
-switch without case labels, or without any expressions at all is legal.
+**switch** statement evaluates result of "expr" and compares result with case label values. If result matches **case** value, a jump to a matched **case** label is made and all expressions after it are evaluated.  
+If no case label value is equal to result, a jump to **default** label is made.  
+**break**; expression can be used inside **switch** statement.  
+**default** label can be omitted.  
+**switch** without case labels, or without any expressions at all is legal.
 
 ---
 ## 4. Declarations
@@ -464,7 +464,7 @@ class Name
 ```
 Class consists of variables, functions, typedefs' and constants in any order, but keep in mind, functions can only access members that are defined before them.
 
-Class constants are numeric type members that are defined after a const keyword. Such members do not take any space inside a class, and can be accessed as other members in an extended typeof expression with a difference that their value will be resolved immediately at compilation time.  
+Class constants are numeric type members that are defined after a **const** keyword. Such members do not take any space inside a class, and can be accessed as other members in an extended typeof expression with a difference that their value will be resolved immediately at compilation time.  
 Constant members must have a default value assigned to them. Assignment can be skipped for integer constants after the first one in a comma-separated list, in which case they will be autoincremented:
 ```C++
 class Foo
@@ -551,7 +551,7 @@ return foo.x * bar.y; // returns 2.25
 ```
 
 It is possible to add accessors to a class outside of a class definition. In this case, getter and setter are defined separately.  
-A syntax is similar to external member function definition, only '.' is used instead of ':':
+A syntax is similar to external [member function definition](#memberfunctions), only '.' is used instead of ':':
 ```C++
 // Second accessor of "read-write accessor" example above defined outside of a class
 auto vec2.yx()
@@ -616,7 +616,7 @@ return p.Compare(); // true
 
 #### <a name="classconstructor"></a>4.1.3 Class constructor
 A class member function that has the same name as the type is considered to be a class constructor.  
-As described in a section about new expression, class constructors are functions that can be called after object allocation.  
+As described in a section about [new expression](#newexpr), class constructors are functions that can be called after object allocation.  
 But because an object can be placed on stack instead of heap memory, compiler will call a default constructor for variables that are placed on stack.  
 Default constructor is simply a constructor that can be called without any arguments (constructor can have default function arguments).
 ```C++
@@ -690,7 +690,7 @@ or
 type[] name;
 ```
 If array size is specified, it must be a number known at compile type.  
-Second declaration is described in section "Arrays with implicit size".
+Second declaration is described in section [Arrays with implicit size](#arrayswithimplicitsize).
 
 Pointers are defined by using "ref" keyword:
 ```C++
@@ -723,7 +723,7 @@ Function body must be enclosed in { } block.
 type name(type a, b, type c, d){ }
 ```
 
-Function return type can be any type expression including auto.  
+Function return type can be any type expression including **auto**.  
 Function argument type can be auto only if it has default argument value.  
 Function default argument value is specified by writing "= value" directly after argument name:
 ```C++
@@ -734,8 +734,8 @@ After first argument with a default value, the following arguments must all have
 
 #### <a name="variableargumentlist"></a>4.3.1 Variable argument list
 It is possible to create a function that accepts an unspecified number of arguments (like using an ellipsis in C++).  
-To do so, set the type of the last argument of your function to auto ref[].  
-All excessive arguments will be packed into the auto ref array, so an explicit cast is needed to convert it to the type you want.
+To do so, set the type of the last argument of your function to **auto ref**[].  
+All excessive arguments will be packed into the **auto ref** array, so an explicit cast is needed to convert it to the type you want.
 #### Example of sum of integers using function with variable arguments.
 ```C++
 // A function that returns sum of all its arguments. Function expects integers.
@@ -832,7 +832,7 @@ The following syntax is used to define class member function outside class defin
 type type:function(/* arguments */){ }
 ```
 
-Type before a column must be a direct type name or an alias defined with typedef expression.  
+Type before a column must be a direct type name or an alias defined with **typedef** expression.  
 By using aliases it is possible to add member functions to array, reference and function types.  
 Adding member function to array types with explicit size is pointless, because such variables are converted to arrays with implicit size before function call.
 
@@ -1013,12 +1013,12 @@ return 1;
 Coroutine is a function that can return execution to its caller and when it is called again, resume execution from the point it has left.  
 When function is resumed, its local variable state is restored, but function arguments are equal to the ones that caller passed to it.
 
-Coroutine acts like a simple function, until yield expression is used.
+Coroutine acts like a simple function, until [yield](#yieldexpr) expression is used.
 
-Because yield expression can accept a return value, function can virtually return multiple values during its execution.  
+Because [yield](#yieldexpr) expression can accept a return value, function can virtually return multiple values during its execution.  
 Coroutines can be used to implement cooperative tasks, iterators, infinite lists and pipes.
 
-To implement a coroutine, coroutine must be written before function return type.
+To implement a coroutine, **coroutine** must be written before function return type.
 #### Example of an ID generator.
 ```C++
 // coroutine, that returns different integer IDs every time it is called
@@ -1127,8 +1127,8 @@ for(int i = array.size / 2; i < array.size; i++) // second half - using second R
 
 #### <a name="genericfunctions"></a>4.3.10 Generic functions
 Sometimes there is a need for a function that can work for a large set or different types and not be restricted to run-time operations supported with "auto ref" type.  
-These functions are called generic.  
-To create a generic function, just use generic keyword as the argument type.  
+These functions are called **generic**.  
+To create a generic function, just use **generic** keyword as the argument type.  
 Here is an example of a "map" function, which transforms all array elements by applying a function to them.
 ```C++
 import std.vector;
@@ -1145,7 +1145,7 @@ map(arr2, auto(double x){ return -x; });
 
 return 0;
 ```
-If you want to force an argument to be a reference type, you can use generic ref type.
+If you want to force an argument to be a reference type, you can use **generic ref** type.
 For example, you may write a generic swap function:
 ```C++
 void swap(generic ref a, generic ref b)
@@ -1175,7 +1175,7 @@ auto a = create(4, 16);
 
 #### <a name="genericfunctionspecialization"></a>4.3.11 Generic function specialization
 It is possible to specialize generic functions for a specific group of types they are used on, for example, to create a generic function that accepts any instance of a generic class of a function that accepts a specified amount of arguments or return a specified type.  
-To perform generic function specialization, just replace generic type argument, function type argument or function return type with either generic type, generic ref type or a generic type alias in a form of @ followed by alias name.
+To perform generic function specialization, just replace generic type argument, function type argument or function return type with either **generic** type, **generic ref** type or a generic type alias in a form of @ followed by alias name.
 
 Let's take for example a generic complex class:
 ```C++
@@ -1233,7 +1233,7 @@ int count = arr1a.size;
 ---
 ### <a name="enumeration"></a>4.5 Enumeration
 Enumeration type or enum is a class that groups a list of named constant numbers.  
-Enumeration is defined by writing enum, followed by enumeration name and a list of comma-separated constants in a {}:
+Enumeration is defined by writing **enum**, followed by enumeration name and a list of comma-separated constants in a {}:
 ```C++
 enum Foo{ A = 5, B = 8, C = 15 }
 Foo x = Foo.B;
@@ -1314,8 +1314,8 @@ namespace A
 ---
 ## 5. Special types
 ### <a name="autoref"></a>5.1 auto ref
-auto ref type is a pointer with implicit type.  
-Pointer of any type can be assigned to auto ref.  
+**auto ref** type is a pointer with implicit type.  
+Pointer of any type can be assigned to **auto ref**.  
 To retrieve target type, you can use typeid() function.  
 When type conversions are made, type checking is performed at run time.  
 
@@ -1326,9 +1326,9 @@ auto ref z;
 z = &x; // z points to int x, typeid(z) == int
 z = &y; // now z points to float y, typeid(z) == float
 ```
-Every type has a default constructor from auto ref type, which can be overridden with a custom one.  
-Default reference type constructor makes a successful conversion if auto ref target type is equal to reference target type.  
-Default constructor of other types makes a successful conversion if type is equal to auto ref target type.
+Every type has a default constructor from **auto ref** type, which can be overridden with a custom one.  
+Default reference type constructor makes a successful conversion if **auto ref** target type is equal to reference target type.  
+Default constructor of other types makes a successful conversion if type is equal to **auto ref** target type.
 #### Example of type constructor from auto ref type.
 ```C++
 int x = 4;
@@ -1369,8 +1369,8 @@ float f = float(ptr);
 return e + f; // returns 12.0
 ```
 
-Value to which auto ref points to can be changed by either converting it to pointer of known type and working with it, or by using dereference operator *.  
-It latter case, right-hand value type must be equal to auto ref target type and modification-assignment operators cannot be used.
+Value to which **auto ref** points to can be changed by either converting it to pointer of known type and working with it, or by using dereference operator *.  
+It latter case, right-hand value type must be equal to **auto ref** target type and modification-assignment operators cannot be used.
 #### Example of value assignment to auto ref type.
 ```C++
 int x = 4;
@@ -1390,7 +1390,7 @@ int x = 5;
 return sum(x, 12); // returns 17
 ```
 
-When new variable is defined, its value can be taken from auto ref type if auto ref target type matches new variable type.
+When new variable is defined, its value can be taken from **auto ref** type if **auto ref** target type matches new variable type.
 #### Example of conversion between type and auto ref.
 ```C++
 int x = 5;
@@ -1400,9 +1400,9 @@ return x * z;
 ```
 
 #### <a name="functioncallthroughautoref"></a>5.1.1 function call through auto ref
-It is possible to make a member function call of an object auto ref points to.  
+It is possible to make a member function call of an object **auto ref** points to.  
 When member function call is made, all member functions with selected name are taken from all classes and the one that fits best is selected.  
-In runtime, function with the same arguments as the selected will be required from auto ref target type to make a call.
+In runtime, function with the same arguments as the selected will be required from **auto ref** target type to make a call.
 #### Example of member function call through auto ref.
 ```C++
 import std.io;
@@ -1436,13 +1436,14 @@ return 0;
 
 Because target type is known only at runtime, there are some limitations:  
 * Default argument values are unavailable.  
-* Function overload is selected at compilation time and implicit type conversions are not made at runtime.    
+* Function overload is selected at compilation time and implicit type conversions are not made at runtime.
+
 If we change B::run function in the example above to void run(double x){ io.out << "B double " << x << io.endl; } , then we will get a following error at runtime:  
 ERROR: type 'B' doesn't implement method 'B::run' of type 'void ref(int)'
 
 ---
 ### <a name="autoarray"></a>5.2 auto[]
-auto[] type is an array with implicit type.
+**auto**[] type is an array with implicit type.
 
 Following explicit conversions are supported (all checks are done in run-time):
 ```C++
@@ -1451,26 +1452,26 @@ type[N] = auto[]; // auto[] element type and array size must be equal
 auto[] = type[];
 auto[] = type[N];
 ```
-auto[] array indexing operator[] returns auto ref type with a pointer to selected element.
+**auto**[] array indexing operator[] returns **auto ref** type with a pointer to selected element.
 
 ---
 ### <a name="typeid"></a>5.3 typeid
-typeid type is a type identifier that can be used to get run-time type information (RTTI).  
-Value with type of typeid is generated if type name or typeof is used in expression.  
-typeid constructor from auto ref type returns the type that auto ref points to. Implicit conversions to auto ref type still stand.
+**typeid** type is a type identifier that can be used to get run-time type information (RTTI).  
+Value with type of typeid is generated if type name or [typeof](#typeofexpr) is used in expression.  
+typeid constructor from **auto ref** type returns the type that **auto ref** points to. [Implicit conversions](#implicitconversions) to **auto ref** type still stand.
 ```C++
 typeid x = typeof(4); // typeid of expression is returned at compilation time
 typeid y = typeid(4); // typeid of expression is returned at run time
 typeid z = int; // type name used as expression
 return x == z && y == z; // 1
 ```
-Only comparison of typeid is available by default. To get extended run-time type information, import std.typeinfo module.
+Only comparison of typeid is available by default. To get extended run-time type information, import [std.typeinfo](#stdtypeinfo) module.
 
 ---
 ## 6. Miscellaneous
 ### <a name="characters"></a>6.1 Characters
 Characters are enclosed in single quotes ''.  
-No more than one character can be inside quotes (after processing escape sequences).
+No more than one character can be inside quotes (after processing [escape sequences](#escapesequences)).
 
 ---
 ### <a name="strings"></a>6.2 Strings
@@ -1501,9 +1502,9 @@ For example, one may generate an array of 32 squared numbers by writing:
 int[] sq = { for(i in range(1, 32)) yield i*i; };
 ```
 
-A list comprehension is an inline array that starts with a for expression.  
-Every value that is yield in a list comprehension is added to the array.  
-Explicit return expression will stop array element generation and the value returned is ignored.  
+A list comprehension is an inline array that starts with a [for expression](#forstatement).  
+Every value that is [yield](#yieldexpr) in a list comprehension is added to the array.  
+Explicit [return expression](#returnexpr) will stop array element generation and the value returned *is ignored*.  
 
 ---
 ### <a name="escapesequences"></a>6.4 Escape sequences
@@ -1543,9 +1544,9 @@ If **long** type is insufficient to represent the hexadecimal constant as a posi
 
 ---
 ### <a name="nullpointer"></a>6.8 Null pointer
-nullptr acts as a constant of null pointer.  
-nullptr can be assigned to pointers, arrays with implicit size or functions pointers.  
-nullptr can be strictly compared (== or !=) with pointers, arrays with implicit size and functions pointers.
+**nullptr** acts as a constant of null pointer.  
+**nullptr** can be assigned to pointers, arrays with implicit size or functions pointers.  
+**nullptr** can be strictly compared (== or !=) with pointers, arrays with implicit size and functions pointers.
 
 ---
 ## 7. Standard library
